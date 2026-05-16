@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Базовое резюме - Задание 4</title>
+    <style>
+        body {
+            font-family: Tahoma, serif;
+            transition: background-color 0.3s ease;
+            padding: 20px;
+        }
+        .resume-container {
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 400px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            text-shadow: 1px 1px 2px #aaa;
+            font-size: 24px;
+        }
+        p {
+            font-size: 16px;
+            color: #444;
+        }
+        .photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid #3498db;
+            object-fit: cover;
+        }
+        /* Изменение цвета при наведении */
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        input {
+            padding: 8px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="resume-container">
+    <img src="https://via.placeholder.com/150" alt="Фотография" class="photo">
+    
+    <h1><span id="surname">Кашигин</span> Матвей Игоревич</h1>
+    <p><b>Группа:</b> АДБ-23-08</p>
+    <p><b>Направление:</b> Автоматизация технологических процессов и производств</p>
+
+    <hr>
+
+    <label for="newSurname">Изменить фамилию:</label><br>
+    <input type="text" id="newSurname" placeholder="Новая фамилия">
+    <button id="btnChangeName">Применить</button>
+
+    <br><br>
+    <button id="btnChangeBg">Случайный фон страницы</button>
+</div>
+
+<script>
+
+    document.getElementById("btnChangeName").addEventListener("click", function() {
+        const inputVal = document.getElementById("newSurname").value;
+        if (inputVal.trim() !== "") {
+            document.getElementById("surname").innerText = inputVal;
+        }
+    });
+
+    document.getElementById("btnChangeBg").addEventListener("click", function() {
+        const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+        document.body.style.backgroundColor = randomColor;
+    });
+</script>
+
+</body>
+</html>

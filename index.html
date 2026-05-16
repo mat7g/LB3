@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме | Кашигин Матвей</title>
+    <style>
+        /* Базовые стили и минималистичный дизайн */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #fcfcfc;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Анимации появления секций */
+        section {
+            padding: 60px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 30px;
+        }
+
+        /* Header / Hero секция */
+        header {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(to right, #ece9e6, #ffffff);
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            margin: 10px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* Grid и Flexbox для контента */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Опыт и Образование */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .date {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Навыки */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .skills-list li {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Форма обратной связи */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        input, textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container" style="animation: fadeIn 1s forwards;">
+            <h1>Кашигин Матвей Игоревич</h1>
+            <p>Студент 3 курса | Автоматизация технологических процессов и производств</p>
+            <p>МГТУ СТАНКИН, Группа АДБ-23-08</p>
+            <a href="#" class="btn" onclick="alert('Скачивание резюме начато (заглушка)')">Скачать резюме (PDF)</a>
+            <a href="#contact" class="btn">Связаться со мной</a>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="about">
+            <h2>Обо мне</h2>
+            <p>Инженер по автоматизации, специализирующийся на CNC программировании, САПР и разработке программного обеспечения. Увлекаюсь проектированием сложных систем, объектно-ориентированным дизайном и современными веб-технологиями. Стремлюсь к созданию надежных и эффективных технических решений.</p>
+        </section>
+
+        <section id="experience-education" class="grid-2">
+            <div>
+                <h2>Опыт работы</h2>
+                <div class="card">
+                    <h3>Программа практики «Ростелеком»</h3>
+                    <p class="date">2025</p>
+                    <p><b>Аналитик данных</b>. Работа со сводными таблицами, реализация логики расчета дисперсии и норм. Защита проектных кейсов.</p>
+                </div>
+            </div>
+
+            <div>
+                <h2>Образование</h2>
+                <div class="card">
+                    <h3>МГТУ СТАНКИН</h3>
+                    <p class="date">2023 — Настоящее время</p>
+                    <p><b>Бакалавриат</b>. Направление: Автоматизация технологических процессов и производств. <br>Возраст: 21 год.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Ключевые навыки</h2>
+            <ul class="skills-list">
+                <li>C# (gRPC, ООП паттерны)</li>
+                <li>C++</li>
+                <li>Visual Studio</li>
+                <li>T-Flex CAD</li>
+                <li>Компас-3D</li>
+                <li>CNC (Sinumerik 840D sl, Heidenhain)</li>
+                <li>G-code (построение траекторий, базирование)</li>
+                <li>Batch скриптинг</li>
+                <li>HTML5 / CSS3 / JavaScript</li>
+                <li>Анализ данных (Excel макросы)</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2 style="text-align: center; display: block;">Связаться со мной</h2>
+            <form id="contactForm">
+                <div>
+                    <input type="text" id="name" placeholder="Ваше имя" style="width: 100%;">
+                    <span class="error-msg" id="nameError">Пожалуйста, введите имя</span>
+                </div>
+                <div>
+                    <input type="email" id="email" placeholder="Ваш Email" style="width: 100%;">
+                    <span class="error-msg" id="emailError">Пожалуйста, введите корректный email</span>
+                </div>
+                <div>
+                    <textarea id="message" placeholder="Ваше сообщение"></textarea>
+                    <span class="error-msg" id="msgError">Сообщение не может быть пустым</span>
+                </div>
+                <button type="submit" class="btn" style="margin: 0;">Отправить сообщение</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer style="text-align: center; padding: 20px; background: var(--primary-color); color: white; margin-top: 40px;">
+        <p>&copy; 2026 Кашигин Матвей. Создано в рамках лабораторной работы.</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let isValid = true;
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // Валидация имени
+            if(name.trim() === '') {
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('nameError').style.display = 'none';
+            }
+
+            // Валидация email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if(!emailRegex.test(email)) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('emailError').style.display = 'none';
+            }
+
+            if(message.trim() === '') {
+                document.getElementById('msgError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('msgError').style.display = 'none';
+            }
+
+            if(isValid) {
+                alert('Спасибо! Ваше сообщение успешно отправлено.');
+                this.reset();
+            }
+        });
+    </script>
+</body>
+</html>
